@@ -3,6 +3,17 @@
 All notable changes to this paper and its accompanying code are documented here.
 Versioning follows the paper's working-draft cycle; code-level changes use semver within a draft.
 
+## [2026.04-r1] — 2026-04-22 — Publication
+
+Paper archived and made publicly citable.
+
+- **Zenodo DOI**: [10.5281/zenodo.19688805](https://doi.org/10.5281/zenodo.19688805) (canonical citation).
+- **SSRN**: abstract [6625558](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6625558) (under SSRN editorial screening as of publication date).
+- README badge row, citation block, and paper-folder README updated to reference the DOI and SSRN ID.
+- TeX first-page footnote added with DOI, SSRN abstract, and code-repo URL.
+
+No content changes to the paper or code from the 2026.04 peer-review refactor below — this tag marks the archival event only.
+
 ## [2026.04] — 2026-04-21 — Peer-review refactor
 
 Major revision incorporating feedback from four independent peer reviewers (senior academic economist, quant researcher, buy-side CIO, econometrics referee). The paper retains its central thesis and all qualitative findings; the quantitative precision claims have been tightened and the literature substantially broadened.

@@ -15,13 +15,17 @@
 </p>
 
 <p align="center">
+  <a href="https://doi.org/10.5281/zenodo.19688805"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.19688805.svg" alt="DOI"></a>
+  <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6625558"><img src="https://img.shields.io/badge/SSRN-6625558-003366?style=flat-square" alt="SSRN"></a>
   <img src="https://img.shields.io/badge/Tests-18%20passing-brightgreen?style=flat-square" alt="Tests">
   <img src="https://img.shields.io/badge/CI-GitHub%20Actions-blue?style=flat-square" alt="CI">
-  <img src="https://img.shields.io/badge/Coverage-all%20analyses-brightgreen?style=flat-square" alt="Coverage">
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="License">
-  <img src="https://img.shields.io/badge/Data-public%20sources-blue?style=flat-square" alt="Data">
   <img src="https://img.shields.io/badge/Status-working%20paper-orange?style=flat-square" alt="Status">
   <img src="https://img.shields.io/badge/Reproducible-seed%3D42-9AB500?style=flat-square" alt="Deterministic">
+</p>
+
+<p align="center">
+  <strong>📄 <a href="https://doi.org/10.5281/zenodo.19688805">Read the paper on Zenodo (DOI)</a> &nbsp;·&nbsp; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6625558">View on SSRN</a></strong>
 </p>
 
 ---
@@ -32,7 +36,7 @@ This repository contains the reproducible code, original dataset, and LaTeX sour
 
 **Central empirical claim.** Over 20 years, approximately **94% of U.S. large-cap active funds underperform** (SPIVA) and only **7–8% both survive and beat the passive composite** (Morningstar). Bootstrap simulations on real historical returns recover the SPIVA trajectory at zero assumed skill, and a mixed-population simulation shows that **top-quartile past performance implies only a ~26% posterior probability of genuine skill** — the central ex ante identification problem for active investors.
 
-**The paper:** [`paper/The_Probability_of_Beating_the_Market.tex`](paper/The_Probability_of_Beating_the_Market.tex) (authoritative LaTeX source; build with `make paper`). The 2025 pre-refactor PDF is preserved at `paper/archive/` for earlier citations — see [`paper/README.md`](paper/README.md) for why no current PDF is committed.
+**The paper is published as a working paper** with [DOI: 10.5281/zenodo.19688805](https://doi.org/10.5281/zenodo.19688805) (Zenodo) and [SSRN abstract ID: 6625558](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6625558). The authoritative LaTeX source is at [`paper/The_Probability_of_Beating_the_Market.tex`](paper/The_Probability_of_Beating_the_Market.tex); see [`paper/README.md`](paper/README.md) for build instructions.
 
 ---
 
@@ -414,9 +418,9 @@ Copied from paper §8 and applicable equally to the code:
 
 If you use this code, data, or the paper's results, please cite:
 
-**Plain text:**
+**Plain text (preferred — DOI-based):**
 
-> Castillo, M. (2026). *The Probability of Beating the Market: A Quantitative Analysis of Active Fund Performance Against the S&P 500*. Working paper, The Mal0ss Network.
+> Castillo, M. (2026). *The Probability of Beating the Market: A Quantitative Analysis of Active Fund Performance Against the S&P 500*. Working paper, The Mal0ss Network. Zenodo. https://doi.org/10.5281/zenodo.19688805
 
 **BibTeX:**
 
@@ -428,7 +432,9 @@ If you use this code, data, or the paper's results, please cite:
   institution = {The Mal0ss Network},
   year        = {2026},
   type        = {Working paper},
-  url         = {https://github.com/mal0ware/sp500-active-management-analysis}
+  doi         = {10.5281/zenodo.19688805},
+  url         = {https://doi.org/10.5281/zenodo.19688805},
+  note        = {SSRN abstract 6625558}
 }
 ```
 

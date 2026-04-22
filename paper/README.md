@@ -1,5 +1,12 @@
 # `paper/` — The working paper
 
+## Published / archived versions
+
+- **DOI (canonical, citable):** [10.5281/zenodo.19688805](https://doi.org/10.5281/zenodo.19688805) — Zenodo
+- **SSRN:** [abstract 6625558](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6625558)
+
+Cite the DOI. The SSRN URL is the finance-community discovery venue.
+
 ## Authoritative source
 
 `The_Probability_of_Beating_the_Market.tex` is the authoritative source for the paper.
