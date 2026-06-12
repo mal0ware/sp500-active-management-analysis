@@ -27,10 +27,6 @@ pdflatex -interaction=nonstopmode The_Probability_of_Beating_the_Market.tex
 
 TeX Live 2022 or later. Required packages (all standard): `elsarticle`, `pgfplots`, `booktabs`, `amsmath`, `amssymb`, `hyperref`, `natbib`.
 
-## `archive/`
+## Compiled PDF
 
-`archive/The_Probability_of_Beating_the_Market_2025draft.pdf` is the pre-refactor 2025 working draft, preserved for reference because earlier citations point at it. The 2026 refactor (see `../CHANGELOG.md`) corrected the arithmetically inconsistent confidence interval in §4.1, upgraded the bootstrap to Politis–Romano stationary, added the vintage-robustness and Berk–Green analyses, and expanded the literature engagement. **Do not cite the archived draft for results that the current TeX supersedes** — use the current TeX for slope CIs, bootstrap methodology, rolling-window variance decomposition, and the mixed-population posterior.
-
-## Why no current PDF is committed
-
-Compiled artifacts are not version-controlled because the TeX build environment (TeX Live version, pdflatex settings) can produce byte-different PDFs from identical source. The TeX source is the canonical deliverable; users reproduce the PDF locally or via Overleaf.
+The compiled PDF of record, `The_Probability_of_Beating_the_Market.pdf`, is committed alongside the source so the cited artifact is available directly from the repository. The LaTeX source remains authoritative; rebuild as described above to regenerate the PDF. See `../CHANGELOG.md` for the revision history across drafts.

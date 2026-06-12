@@ -17,8 +17,7 @@
 <p align="center">
   <a href="https://doi.org/10.5281/zenodo.19688805"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.19688805.svg" alt="DOI"></a>
   <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6625558"><img src="https://img.shields.io/badge/SSRN-6625558-003366?style=flat-square" alt="SSRN"></a>
-  <img src="https://img.shields.io/badge/Tests-18%20passing-brightgreen?style=flat-square" alt="Tests">
-  <img src="https://img.shields.io/badge/CI-GitHub%20Actions-blue?style=flat-square" alt="CI">
+  <a href="https://github.com/mal0ware/sp500-active-management-analysis/actions/workflows/ci.yml"><img src="https://github.com/mal0ware/sp500-active-management-analysis/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="License">
   <img src="https://img.shields.io/badge/Status-working%20paper-orange?style=flat-square" alt="Status">
   <img src="https://img.shields.io/badge/Reproducible-seed%3D42-9AB500?style=flat-square" alt="Deterministic">
@@ -129,12 +128,11 @@ sp500-active-management-analysis/
 │   ├── figure_2_bootstrap_underperformance.png
 │   └── figure_3_buffett_seides.png
 ├── tests/
-│   └── test_analyses.py                    13 pytest tests covering all core outputs
+│   └── test_analyses.py                    18 pytest tests covering all core outputs
 ├── paper/
 │   ├── The_Probability_of_Beating_the_Market.tex   Authoritative LaTeX source
-│   ├── README.md                                   Build instructions
-│   └── archive/
-│       └── The_Probability_of_Beating_the_Market_2025draft.pdf  Pre-refactor draft
+│   ├── The_Probability_of_Beating_the_Market.pdf   Compiled PDF of record
+│   └── README.md                                   Build instructions
 ├── .github/workflows/ci.yml                Python 3.10/3.11/3.12 test matrix
 ├── Makefile                                install / test / figures / paper / all
 ├── requirements.txt
@@ -157,7 +155,7 @@ sp500-active-management-analysis/
 ### Install
 
 ```bash
-git clone https://github.com/<your-username>/sp500-active-management-analysis.git
+git clone https://github.com/mal0ware/sp500-active-management-analysis.git
 cd sp500-active-management-analysis
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
@@ -184,7 +182,7 @@ Execute all cells top-to-bottom. Total runtime ≈ 1–2 minutes on a laptop. Th
 pytest tests/ -v
 ```
 
-Expected: **13 passing**.
+Expected: **18 passing**.
 
 ---
 
@@ -334,7 +332,7 @@ The `tests/` directory verifies:
 Run with:
 
 ```bash
-pytest tests/ -v        # 13 tests, ~1.3s on a laptop
+pytest tests/ -v        # 18 tests, a few seconds on a laptop
 ```
 
 ---
@@ -395,7 +393,7 @@ Summary of changes from the 2025 working draft (pre-peer-review) to the current 
 | Practical implications | Retail-focused | Adds SMA/institutional fee tiers, active-share signals, endowment context |
 | Figure 3 (Buffett) | Illustrative hedge fund series did not match cited 24% | Path calibrated to documented 2008 = −23.9% and endpoint = +24% |
 
-All changes are diffable in git history.
+See [CHANGELOG.md](CHANGELOG.md) for the full revision narrative.
 
 ---
 
