@@ -28,39 +28,33 @@
   <strong>📄 <a href="https://doi.org/10.5281/zenodo.19688805">Read the paper on Zenodo (DOI)</a> &nbsp;·&nbsp; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6625558">View on SSRN</a></strong>
 </p>
 
----
-
 ## Abstract
 
-This repository contains the reproducible code, original dataset, and LaTeX source for the working paper *The Probability of Beating the Market: A Quantitative Analysis of Active Fund Performance Against the S&P 500*. The paper synthesizes two independent aggregate datasets — the **SPIVA U.S. Scorecards** (2002–2025, S&P Dow Jones Indices) and the **Morningstar Active/Passive Barometer** (2003–2025) — cross-validates them against an original **97-year S&P 500 total-returns dataset** (1928–2024, Damodaran/NYU Stern), and contributes five simulation-based analyses that quantify the probability of active outperformance over varying horizons.
+This repository contains the reproducible code, original dataset, and LaTeX source for the working paper *The Probability of Beating the Market: A Quantitative Analysis of Active Fund Performance Against the S&P 500*. The paper synthesizes two independent aggregate datasets, the SPIVA U.S. Scorecards (S&P Dow Jones Indices, 2002 to 2025) and the Morningstar Active/Passive Barometer (2003 to 2025). It cross-validates them against an original 97-year dataset of S&P 500 total returns (1928 to 2024, Damodaran/NYU Stern) and contributes five simulation-based analyses that quantify the probability of active outperformance over varying horizons.
 
-**Central empirical claim.** Over 20 years, approximately **94% of U.S. large-cap active funds underperform** (SPIVA) and only **7–8% both survive and beat the passive composite** (Morningstar). Bootstrap simulations on real historical returns recover the SPIVA trajectory at zero assumed skill, and a mixed-population simulation shows that **top-quartile past performance implies only a ~26% posterior probability of genuine skill** — the central ex ante identification problem for active investors.
+The central empirical claim: over 20 years, approximately 94% of U.S. large-cap active funds underperform (SPIVA), and only 7 to 8% both survive and beat the passive composite (Morningstar). Bootstrap simulations on real historical returns recover the SPIVA trajectory at zero assumed skill. A mixed-population simulation shows the central ex ante identification problem for active investors: top-quartile past performance implies only a ~26% posterior probability of genuine skill.
 
-**The paper is published as a working paper** with [DOI: 10.5281/zenodo.19688805](https://doi.org/10.5281/zenodo.19688805) (Zenodo) and [SSRN abstract ID: 6625558](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6625558). The authoritative LaTeX source is at [`paper/The_Probability_of_Beating_the_Market.tex`](paper/The_Probability_of_Beating_the_Market.tex); see [`paper/README.md`](paper/README.md) for build instructions.
+The paper is published as a working paper on Zenodo ([DOI: 10.5281/zenodo.19688805](https://doi.org/10.5281/zenodo.19688805)) and SSRN ([SSRN abstract ID: 6625558](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6625558)). The authoritative LaTeX source is [`paper/The_Probability_of_Beating_the_Market.tex`](paper/The_Probability_of_Beating_the_Market.tex), and [`paper/README.md`](paper/README.md) has the build instructions.
 
----
+## Table of contents
 
-## Table of Contents
-
-- [Key Results](#key-results)
-- [Methodology at a Glance](#methodology-at-a-glance)
-- [Repository Structure](#repository-structure)
-- [Quick Start](#quick-start)
-- [Reproducing the Paper](#reproducing-the-paper)
-- [API Reference](#api-reference)
+- [Key results](#key-results)
+- [Methodology at a glance](#methodology-at-a-glance)
+- [Repository structure](#repository-structure)
+- [Quick start](#quick-start)
+- [Reproducing the paper](#reproducing-the-paper)
+- [API reference](#api-reference)
 - [Data](#data)
 - [Tests](#tests)
 - [Figures](#figures)
-- [Methodological Notes](#methodological-notes)
-- [What Changed in the Refactor](#what-changed-in-the-refactor)
+- [Methodological notes](#methodological-notes)
+- [What changed in the refactor](#what-changed-in-the-refactor)
 - [Limitations](#limitations)
 - [Citation](#citation)
 - [License](#license)
 - [Contact](#contact)
 
----
-
-## Key Results
+## Key results
 
 | # | Analysis | Headline | Precision |
 |---|---|---|---|
@@ -74,9 +68,7 @@ This repository contains the reproducible code, original dataset, and LaTeX sour
 
 All values above are reproducible byte-for-byte from `seed=42` with the pinned dependency versions in `requirements.txt`. The GitHub Actions workflow re-checks the headline numbers on every push.
 
----
-
-## Methodology at a Glance
+## Methodology at a glance
 
 ```
                    ┌────────────────────────────────────────┐
@@ -101,11 +93,9 @@ All values above are reproducible byte-for-byte from `seed=42` with the pinned d
                                              └───────────┘
 ```
 
-The pipeline is **simulation-based, not fund-level empirical.** We make no direct skill estimate from CRSP data; we simulate a stylized fund population under explicit $(\alpha, \sigma_\alpha, \text{fee})$ priors and show how those priors combine with real S&P 500 return distributions to reproduce the observed SPIVA/Morningstar outcomes.
+The pipeline is simulation-based and makes no direct skill estimate from CRSP fund-level data. Instead, we simulate a stylized fund population under explicit $(\alpha, \sigma_\alpha, \text{fee})$ priors and show how those priors combine with real S&P 500 return distributions to reproduce the observed SPIVA/Morningstar outcomes.
 
----
-
-## Repository Structure
+## Repository structure
 
 ```
 sp500-active-management-analysis/
@@ -129,7 +119,7 @@ sp500-active-management-analysis/
 │   ├── figure_2_bootstrap_underperformance.png
 │   └── figure_3_buffett_seides.png
 ├── tests/
-│   └── test_analyses.py                    13 pytest tests covering all core outputs
+│   └── test_analyses.py                    18 pytest tests covering all core outputs
 ├── paper/
 │   ├── The_Probability_of_Beating_the_Market.tex   Authoritative LaTeX source
 │   ├── README.md                                   Build instructions
@@ -145,13 +135,11 @@ sp500-active-management-analysis/
 └── README.md                               You are here
 ```
 
----
-
-## Quick Start
+## Quick start
 
 ### Prerequisites
 
-- Python **3.10+** (tested on 3.10, 3.11, 3.12)
+- Python 3.10+ (tested on 3.10, 3.11, 3.12)
 - NumPy ≥ 1.24, SciPy ≥ 1.10, matplotlib ≥ 3.7, Jupyter ≥ 1.0, pytest ≥ 7.4
 
 ### Install
@@ -170,13 +158,13 @@ pip install -r requirements.txt
 make all                    # install + test + figures
 ```
 
-Or run the notebook-driven reproduction:
+Or run the reproduction notebook:
 
 ```bash
 jupyter notebook notebooks/reproduce_paper.ipynb
 ```
 
-Execute all cells top-to-bottom. Total runtime ≈ 1–2 minutes on a laptop. The paper PDF is built separately via Overleaf (paste the TeX) or any local TeX Live install — see `paper/README.md`.
+Run all cells from top to bottom. Total runtime is about 1 to 2 minutes on a laptop. The paper PDF is built separately, on Overleaf (paste in the TeX) or with any local TeX Live install; see `paper/README.md`.
 
 ### Run tests
 
@@ -184,15 +172,13 @@ Execute all cells top-to-bottom. Total runtime ≈ 1–2 minutes on a laptop. Th
 pytest tests/ -v
 ```
 
-Expected: **13 passing**.
+Expected: 18 passing.
 
----
+## Reproducing the paper
 
-## Reproducing the Paper
+Every numeric claim in the paper is tied to a function call in `src/`:
 
-Every numeric claim in the paper is tied to a function call in `src/`. The table below maps paper sections to code.
-
-| Paper Section | Table / Figure | Call |
+| Paper section | Table / Figure | Call |
 |---|---|---|
 | §4.1 Log-linear fit | Eq. 4, Fig. 1 | `regression.fit_log_linear()` |
 | §4.1 Pairs bootstrap CI | Eq. 6 | `regression.pairs_bootstrap_slope(seed=42)` |
@@ -246,60 +232,56 @@ Top-quartile skilled share:  26.3% (SE 0.08pp, 95% CI [25.4%, 27.4%])
 Base rate in population:     10.0%
 ```
 
----
-
-## API Reference
+## API reference
 
 ### `data_loader`
-- `load_sp500_returns(path=None) -> (years, returns)` — load the 97-year Damodaran dataset.
-- `summary_stats(returns) -> dict` — mean, std, median, min, max, n.
+- `load_sp500_returns(path=None) -> (years, returns)`: load the 97-year Damodaran dataset.
+- `summary_stats(returns) -> dict`: mean, std, median, min, max, n.
 
 ### `regression`
-- `fit_log_linear(points=SPIVA_LARGE_CAP) -> LogLinearFit` — OLS fit with `t`-interval CI.
-- `pairs_bootstrap_slope(points, n_resamples, seed) -> PairsBootstrapResult` — non-parametric 95% CI.
-- `leave_one_out_slopes(points)` — LOO slope/R² diagnostics.
-- `fit_exponential_saturation(points)`, `fit_power(points)` — competing functional forms.
+- `fit_log_linear(points=SPIVA_LARGE_CAP) -> LogLinearFit`: OLS fit with `t`-interval CI.
+- `pairs_bootstrap_slope(points, n_resamples, seed) -> PairsBootstrapResult`: non-parametric 95% CI.
+- `leave_one_out_slopes(points)`: LOO slope/R² diagnostics.
+- `fit_exponential_saturation(points)`, `fit_power(points)`: competing functional forms.
 
 ### `bootstrap`
-- `bootstrap_fund_performance(returns, n_funds, horizon, gross_alpha, alpha_vol, fund_fee, index_fee, rng)` — fixed-horizon circular bootstrap (the 2025 legacy method; use `stationary_bootstrap` for new work).
-- `sensitivity_grid(returns, alphas, tracking_errors, horizon, n_funds, seed)` — 2D sensitivity table; each cell uses an independent RNG via `SeedSequence.spawn`.
-- `horizon_sweep(returns, horizons, gross_alpha, n_funds, seed)` — Figure 2 data.
+- `bootstrap_fund_performance(returns, n_funds, horizon, gross_alpha, alpha_vol, fund_fee, index_fee, rng)`: fixed-horizon circular bootstrap. This is the 2025 legacy method; use `stationary_bootstrap` for new work.
+- `sensitivity_grid(returns, alphas, tracking_errors, horizon, n_funds, seed)`: 2D sensitivity table. Each cell uses an independent RNG via `SeedSequence.spawn`.
+- `horizon_sweep(returns, horizons, gross_alpha, n_funds, seed)`: data for Figure 2.
 
 ### `stationary_bootstrap`
-- `sample_stationary_path(returns, horizon, p, rng)` — Politis–Romano stationary bootstrap sampler (block length geometric, mean 1/p).
-- `stationary_bootstrap_fund_performance(returns, n_funds, horizon, gross_alpha, …)` — underperformance estimator.
-- `stationary_bootstrap_se_by_subsampling(returns, horizon, gross_alpha, n_replicates, …)` — dependence-aware SE by independent-stream subsampling.
-- `optimal_block_length(returns)` — n^(1/3) rule-of-thumb calibration.
+- `sample_stationary_path(returns, horizon, p, rng)`: Politis-Romano stationary bootstrap sampler (geometric block length, mean 1/p).
+- `stationary_bootstrap_fund_performance(returns, n_funds, horizon, gross_alpha, …)`: underperformance estimator.
+- `stationary_bootstrap_se_by_subsampling(returns, horizon, gross_alpha, n_replicates, …)`: dependence-aware SE by independent-stream subsampling.
+- `optimal_block_length(returns)`: n^(1/3) rule-of-thumb calibration.
 
 ### `rolling_window`
-- `rolling_window_analysis(years, returns, window_length, …) -> RollingWindowResults` — per-window simulated underperformance + ANOVA variance decomposition (`.regime_variance`, `.monte_carlo_variance`).
+- `rolling_window_analysis(years, returns, window_length, …) -> RollingWindowResults`: per-window simulated underperformance plus ANOVA variance decomposition (`.regime_variance`, `.monte_carlo_variance`).
 
 ### `mixed_population`
-- `simulate_mixed_population(returns, n_skilled, n_unskilled, skilled_alpha, …) -> MixedPopulationResults` — Bayesian-style skill-identification simulation with cross-trial SE and CI.
+- `simulate_mixed_population(returns, n_skilled, n_unskilled, skilled_alpha, …) -> MixedPopulationResults`: Bayesian-style skill-identification simulation with cross-trial SE and CI.
 
 ### `cross_validation`
 - `LARGE_CAP_10YR` dict, `TIME_HORIZON_COMPARISON` list, `render_cross_validation_table()`, `render_horizon_table()`.
 
 ### `vintage_robustness`
-- `SPIVA_VINTAGES` dict of (vintage year → list of (horizon, underperformance%)).
-- `fit_vintage(points)` — per-vintage log-linear fit; returns `None` on n < 3.
-- `vintage_robustness_analysis(vintages, early_vintage, late_vintage) -> VintageRobustnessResult` — cross-vintage slope stability + out-of-sample residuals.
-- `summarize(result) -> str` — human-readable summary table.
+- `SPIVA_VINTAGES`: dict mapping vintage year to a list of (horizon, underperformance%) pairs.
+- `fit_vintage(points)`: per-vintage log-linear fit; returns `None` when n < 3.
+- `vintage_robustness_analysis(vintages, early_vintage, late_vintage) -> VintageRobustnessResult`: cross-vintage slope stability and out-of-sample residuals.
+- `summarize(result) -> str`: human-readable summary table.
 
 ### `berk_green`
-- `simulate_with_capacity_decay(returns, kappa, …) -> BerkGreenResult` — Analysis 4 with Berk-Green α_t = α_0·exp(−κ·AUM/AUM*) and flows-chase-alpha AUM dynamics.
-- `kappa_sweep(returns, kappas, seed, n_trials)` — sweep the decay strength; produces the κ sensitivity table in Analysis 8.
+- `simulate_with_capacity_decay(returns, kappa, …) -> BerkGreenResult`: Analysis 4 with Berk-Green α_t = α_0·exp(−κ·AUM/AUM*) and flows-chase-alpha AUM dynamics.
+- `kappa_sweep(returns, kappas, seed, n_trials)`: sweeps the decay strength and produces the κ sensitivity table in Analysis 8.
 
 ### `plotting`
 - `plot_figure_1(fit, output_path)`, `plot_figure_2(returns, output_path)`, `plot_figure_3(output_path)`, `generate_all_figures(returns, figures_dir)`.
-
----
 
 ## Data
 
 ### `data/sp500_total_returns_1928_2024.csv`
 
-Two columns: `year` (int, 1928–2024), `sp500_total_return` (decimal, e.g. `0.4381` for +43.81%). Returns are **total returns** with dividends reinvested. Source: [Aswath Damodaran's NYU Stern historical returns database](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html).
+Two columns: `year` (int, 1928 to 2024) and `sp500_total_return` (decimal, e.g. `0.4381` for +43.81%). Returns are total returns with dividends reinvested. Source: [Aswath Damodaran's NYU Stern historical returns database](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html).
 
 Descriptive statistics (reproducible via `summary_stats`):
 
@@ -311,14 +293,12 @@ Descriptive statistics (reproducible via `summary_stats`):
 | Median | 14.82% |
 | Minimum | −43.84% (1931) |
 | Maximum | +52.56% (1954) |
-| Full-sample CAGR 1928–2024 | 9.94% |
+| Full-sample CAGR 1928-2024 | 9.94% |
 | Post-1957 CAGR | 10.49% |
 
 ### `data/rolling_window_results.csv`
 
-Pre-computed output of `rolling_window_analysis` at `n_sims=5000, seed=42` — 59 rows of `(start_year, end_year, skilled_manager_underperformance_pct)`. Regenerable from code; shipped for convenience.
-
----
+Pre-computed output of `rolling_window_analysis` at `n_sims=5000, seed=42`: 59 rows of `(start_year, end_year, skilled_manager_underperformance_pct)`. The code can regenerate it; the file is included for convenience.
 
 ## Tests
 
@@ -334,10 +314,8 @@ The `tests/` directory verifies:
 Run with:
 
 ```bash
-pytest tests/ -v        # 13 tests, ~1.3s on a laptop
+pytest tests/ -v        # 18 tests
 ```
-
----
 
 ## Figures
 
@@ -345,9 +323,9 @@ pytest tests/ -v        # 13 tests, ~1.3s on a laptop
 |---|---|---|
 | `figures/figure_1_loglinear_fit.png` | SPIVA log-linear fit with bootstrap 95% CI band | `plotting.plot_figure_1()` |
 | `figures/figure_2_bootstrap_underperformance.png` | Bootstrap underperformance at α ∈ {0, 1%, 2%} across horizons | `plotting.plot_figure_2(returns)` |
-| `figures/figure_3_buffett_seides.png` | Buffett–Seides cumulative returns, 2008–2017 | `plotting.plot_figure_3()` |
+| `figures/figure_3_buffett_seides.png` | Buffett-Seides cumulative returns, 2008-2017 | `plotting.plot_figure_3()` |
 
-Regenerate all:
+To regenerate all figures:
 
 ```python
 from src.data_loader import load_sp500_returns
@@ -356,13 +334,11 @@ _, returns = load_sp500_returns()
 generate_all_figures(returns, figures_dir="figures")
 ```
 
----
-
-## Methodological Notes
+## Methodological notes
 
 ### Why a stationary bootstrap and not a fixed-block bootstrap
 
-The original working-draft code drew a single random start index per simulated fund and walked forward with modular wraparound — effectively a circular rotation with block length equal to the horizon. That scheme is neither Künsch (1989) moving-block nor Politis–Romano (1994) stationary. We ship the legacy routine in `bootstrap.py` for historical reproducibility, but new work should use `stationary_bootstrap.py`, which draws geometric-length blocks with mean calibrated to n^(1/3) ≈ 4.6 years for our n=97. Numerically, the two methods produce underperformance rates within ~1 pp; qualitatively, the stationary version is the defensible choice.
+The original working-draft code drew a single random start index per simulated fund and walked forward with modular wraparound. In effect, that is a circular rotation with block length equal to the horizon, which is neither a Künsch (1989) moving-block bootstrap nor a Politis-Romano (1994) stationary bootstrap. We keep the legacy routine in `bootstrap.py` so earlier results still reproduce. New work should use `stationary_bootstrap.py`, which draws geometric-length blocks with mean calibrated to n^(1/3) ≈ 4.6 years for our n=97. The two methods give underperformance rates within ~1 pp of each other, but the stationary version is the more defensible method.
 
 ### Why we report both OLS and bootstrap CIs for the log-linear slope
 
@@ -370,22 +346,20 @@ The n=6 SPIVA horizon points are non-independent (they share overlapping fund co
 
 ### Why we decomposed the rolling-window variance
 
-At `n_sims=5000` and p ≈ 0.46, within-window binomial MC variance is ≈ 0.496 pp². The observed cross-window variance is ≈ 0.36 pp². The correct noise-corrected regime variance is therefore ≈ 0 — a **stronger** version of the paper's stability claim, not a weaker one.
+At `n_sims=5000` and p ≈ 0.46, within-window binomial MC variance is ≈ 0.496 pp². The observed cross-window variance is ≈ 0.36 pp². The noise-corrected regime variance is therefore ≈ 0, which makes the paper's stability claim stronger.
 
 ### Why the mixed-population "26%" is prior-sensitive
 
-The posterior P(skilled | top-quartile) depends on the assumed prior (10% skilled, α=2%, σ_α=5%). Under alternative priors calibrated to Fama–French (2010) or Barras–Scaillet–Wermers (2010) right-tail estimates (5% skilled at α=3%), the posterior falls to ~17%; under a "more skill, weaker signal" calibration (20% skilled at α=1%), it rises to ~41%. The *qualitative* finding — top-quartile past performance is a meaningful but weak signal — survives all plausible priors.
+The posterior P(skilled | top-quartile) depends on the assumed prior (10% skilled, α=2%, σ_α=5%). Under alternative priors calibrated to Fama-French (2010) or Barras-Scaillet-Wermers (2010) right-tail estimates (5% skilled at α=3%), the posterior falls to ~17%. Under a "more skill, weaker signal" calibration (20% skilled at α=1%), it rises to ~41%. The qualitative finding, that top-quartile past performance is a meaningful but weak signal, holds under all plausible priors.
 
----
-
-## What Changed in the Refactor
+## What changed in the refactor
 
 Summary of changes from the 2025 working draft (pre-peer-review) to the current version:
 
 | Area | 2025 working draft | Current |
 |---|---|---|
 | Log-linear CI | β = 10.1 ± 1.3 with R² = 0.987 (arithmetically inconsistent) | β = 10.16, R² = 0.980, OLS CI [8.12, 12.20], bootstrap CI [8.89, 12.79] |
-| Bootstrap | Circular rotation with block = horizon | Stationary bootstrap (Politis–Romano) + subsample SE |
+| Bootstrap | Circular rotation with block = horizon | Stationary bootstrap (Politis-Romano) + subsample SE |
 | Sensitivity grid | Shared RNG across cells | Independent RNG per cell via `SeedSequence.spawn` |
 | Rolling window | Reported raw cross-window SD as stability metric | ANOVA decomposition; noise-corrected regime variance ≈ 0 |
 | Mixed population | Point estimate only | Point estimate + cross-trial SE + 95% CI + prior-sensitivity table |
@@ -397,28 +371,24 @@ Summary of changes from the 2025 working draft (pre-peer-review) to the current 
 
 All changes are diffable in git history.
 
----
-
 ## Limitations
 
-Copied from paper §8 and applicable equally to the code:
+These are copied from paper §8 and apply equally to the code:
 
 1. **Simulated, not observed, fund returns.** The bootstrap applies stylized alpha assumptions to real market returns; it does not use CRSP fund-level data. Direct validation would require manager-level data.
 2. **No proprietary data.** All analyses rely on publicly reported aggregates.
 3. **U.S. large-cap bias.** Strongest conclusions apply to U.S. large-cap public equity; small-cap, international, emerging, and private-market success rates differ materially.
 4. **Index self-reconstitution.** The S&P 500 is actively managed by the S&P Index Committee; returns embed "passive skill" from rules-based reconstitution.
-5. **Temporal specificity.** The 2010s–early 2020s featured structurally low dispersion, low vol, mega-cap concentration — conditions disadvantaging active stock pickers.
+5. **Temporal specificity.** The 2010s and early 2020s featured structurally low dispersion, low vol, and mega-cap concentration, conditions that disadvantage active stock pickers.
 6. **Small n in §4.1.** The log-linear fit uses six overlapping-cohort SPIVA points; no valid asymptotic inference is available. Bootstrap CIs are reported as the honest alternative.
 7. **Gaussian alpha.** The simulation uses i.i.d. Gaussian alpha shocks; empirical fund tracking errors have autocorrelation and heavy tails.
 8. **No fund survivorship in simulation.** Within-bootstrap funds are not closed before horizon end; SPIVA already captures empirical attrition.
-
----
 
 ## Citation
 
 If you use this code, data, or the paper's results, please cite:
 
-**Plain text (preferred — DOI-based):**
+**Plain text (preferred, DOI-based):**
 
 > Castillo, M. (2026). *The Probability of Beating the Market: A Quantitative Analysis of Active Fund Performance Against the S&P 500*. Working paper, The Mal0ss Network. Zenodo. https://doi.org/10.5281/zenodo.19688805
 
@@ -440,18 +410,14 @@ If you use this code, data, or the paper's results, please cite:
 
 If you cite a specific analysis, please reference both the paper section and the `src/` module so downstream readers can locate the implementation.
 
----
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
 
-The 97-year S&P 500 total returns dataset in `data/sp500_total_returns_1928_2024.csv` is compiled from [Damodaran's NYU Stern historical returns database](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html), which is publicly available for educational and research use. SPIVA and Morningstar figures cited in the paper are from their respective publishers; aggregate figures only, no raw data redistributed.
-
----
+The 97-year S&P 500 total returns dataset in `data/sp500_total_returns_1928_2024.csv` is compiled from [Damodaran's NYU Stern historical returns database](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html), which is publicly available for educational and research use. SPIVA and Morningstar figures cited in the paper come from their respective publishers. Only aggregate figures are used, and no raw data is redistributed.
 
 ## Contact
 
 Marius "Mal" Castillo · mal0ss.network@gmail.com
 
-Feedback, replication attempts, and pull requests welcome via GitHub issues. This is a working paper; future revisions will address the open items listed in §8 of the paper, particularly (i) direct fund-level replication on CRSP data, (ii) GARCH–t alpha specification, and (iii) out-of-sample vintage testing of the log-linear decay model.
+Feedback, replication attempts, and pull requests are welcome via GitHub issues. This is a working paper. Future revisions will address the open items listed in §8 of the paper, particularly (i) direct fund-level replication on CRSP data, (ii) a GARCH-t alpha specification, and (iii) out-of-sample vintage testing of the log-linear decay model.
