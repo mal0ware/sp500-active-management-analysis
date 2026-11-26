@@ -18,7 +18,7 @@
   <a href="https://doi.org/10.5281/zenodo.19688805"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.19688805.svg" alt="DOI"></a>
   <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6625558"><img src="https://img.shields.io/badge/SSRN-6625558-003366?style=flat-square" alt="SSRN"></a>
   <img src="https://img.shields.io/badge/Tests-18%20passing-brightgreen?style=flat-square" alt="Tests">
-  <img src="https://img.shields.io/badge/CI-GitHub%20Actions-blue?style=flat-square" alt="CI">
+  <a href="https://github.com/mal0ware/sp500-active-management-analysis/actions/workflows/ci.yml"><img src="https://github.com/mal0ware/sp500-active-management-analysis/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="License">
   <img src="https://img.shields.io/badge/Status-working%20paper-orange?style=flat-square" alt="Status">
   <img src="https://img.shields.io/badge/Reproducible-seed%3D42-9AB500?style=flat-square" alt="Deterministic">
@@ -66,7 +66,7 @@ The paper is published as a working paper on Zenodo ([DOI: 10.5281/zenodo.196888
 | **6** | Vintage robustness of the decay model | Slope ranges from −1.3 (2010) to 11.9 (2020); stabilizes post-2015 | Mean absolute 2015→2024 OOS residual: 2.93 pp |
 | **7** | Berk-Green capacity-decay extension | Top-quartile skilled share falls from 26% → **19%** at κ=0.50 (7-yr α half-life) | Approaches 10% base rate as κ → 2 |
 
-All values above are reproducible byte-for-byte from `seed=42` with the pinned dependency versions in `requirements.txt`. The GitHub Actions workflow re-checks the headline numbers on every push.
+All values above are reproducible from `seed=42`. `requirements.txt` sets minimum versions and does not pin them, so the last digit of a simulated figure can differ between NumPy releases. The GitHub Actions workflow checks on every push that the headline numbers stay inside their expected ranges.
 
 ## Methodology at a glance
 
@@ -122,9 +122,8 @@ sp500-active-management-analysis/
 │   └── test_analyses.py                    18 pytest tests covering all core outputs
 ├── paper/
 │   ├── The_Probability_of_Beating_the_Market.tex   Authoritative LaTeX source
-│   ├── README.md                                   Build instructions
-│   └── archive/
-│       └── The_Probability_of_Beating_the_Market_2025draft.pdf  Pre-refactor draft
+│   ├── The_Probability_of_Beating_the_Market.pdf   Compiled paper
+│   └── README.md                                   Build instructions
 ├── .github/workflows/ci.yml                Python 3.10/3.11/3.12 test matrix
 ├── Makefile                                install / test / figures / paper / all
 ├── requirements.txt
@@ -145,7 +144,7 @@ sp500-active-management-analysis/
 ### Install
 
 ```bash
-git clone https://github.com/<your-username>/sp500-active-management-analysis.git
+git clone https://github.com/mal0ware/sp500-active-management-analysis.git
 cd sp500-active-management-analysis
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
@@ -156,6 +155,7 @@ pip install -r requirements.txt
 
 ```bash
 make all                    # install + test + figures
+make all PYTHON=python      # Windows, where the interpreter is not called python3
 ```
 
 Or run the reproduction notebook:
@@ -219,7 +219,7 @@ mp = simulate_mixed_population(returns, n_trials=50, seed=42)
 print(mp.summary())
 ```
 
-Expected output (deterministic, `seed=42`):
+Expected output (`seed=42`). The zero-skill line printed `69.6% ± 0.12pp` when re-run on Python 3.13 with a current NumPy; the other lines matched exactly:
 
 ```
 β = 10.16  R² = 0.980
@@ -235,7 +235,7 @@ Base rate in population:     10.0%
 ## API reference
 
 ### `data_loader`
-- `load_sp500_returns(path=None) -> (years, returns)`: load the 97-year Damodaran dataset.
+- `load_sp500_returns(path=DEFAULT_RETURNS_FILE) -> (years, returns)`: load the 97-year Damodaran dataset.
 - `summary_stats(returns) -> dict`: mean, std, median, min, max, n.
 
 ### `regression`
